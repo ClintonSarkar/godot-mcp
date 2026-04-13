@@ -57,23 +57,21 @@ async function main() {
   server.addResource(scriptResource);
   server.addResource(scriptMetadataResource);
 
-  // Try to connect to Godot
-  try {
-    const godot = getGodotConnection();
-    await godot.connect();
-    console.error('Successfully connected to Godot WebSocket server');
-  } catch (error) {
-    const err = error as Error;
-    console.warn(`Could not connect to Godot: ${err.message}`);
-    console.warn('Will retry connection when commands are executed');
-  }
-
-  // Start the server
+  // Start the MCP stdio transport first so Verdent can complete handshake
   server.start({
     transportType: 'stdio',
   });
 
   console.error('Godot MCP server started');
+
+  // Try to connect to Godot in the background (non-blocking)
+  const godot = getGodotConnection();
+  godot.connect().then(() => {
+    console.error('Successfully connected to Godot WebSocket server');
+  }).catch((error: Error) => {
+    console.error(`Could not connect to Godot: ${error.message}`);
+    console.error('Will retry connection when commands are executed');
+  });
 
   // Handle cleanup
   const cleanup = () => {
