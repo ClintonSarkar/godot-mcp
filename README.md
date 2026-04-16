@@ -2,6 +2,25 @@
 
 A comprehensive integration between Godot Engine and AI assistants using the Model Context Protocol (MCP). This plugin allows AI assistants to interact with your Godot projects, providing powerful capabilities for code assistance, scene manipulation, and project management.
 
+## AI-Assisted Installation
+
+If you're using an AI coding assistant (Claude Code, VS Code Copilot, Verdant, Windsurf, Cursor, or VS Code Insiders), just paste this into your AI chat:
+
+```
+install the MCP from https://github.com/ClintonSarkar/godot-mcp.git
+```
+
+The AI will clone this repo, read [AI-INSTALL.md](AI-INSTALL.md), and follow the instructions to:
+- Install Node.js and git if missing
+- Build the MCP server
+- Configure the MCP in your tool's global settings
+- Install Godot development skills/knowledge files
+- Install the Godot addon into your project
+
+This works on **Windows, macOS, Linux, and WSL**.
+
+> **For AI tools:** After cloning this repo, read `AI-INSTALL.md` at the repo root for complete installation instructions.
+
 ## Features
 
 - **Full Godot Project Access**: AI assistants can access and modify scripts, scenes, nodes, and project resources
@@ -18,7 +37,7 @@ A comprehensive integration between Godot Engine and AI assistants using the Mod
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/ee0pdt/godot-mcp.git
+git clone https://github.com/ClintonSarkar/godot-mcp.git
 cd godot-mcp
 ```
 

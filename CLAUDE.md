@@ -22,6 +22,11 @@
 - Follow Godot singleton conventions (e.g., `Engine`, `OS`)
 - Prefer signals for communication between nodes
 
+## AI Installation
+- AI-parseable installation instructions: `AI-INSTALL.md` (root)
+- Skill files for all tools: `skills/` directory (claude-code, verdant, windsurf, copilot)
+- Server entry point: `server/dist/index.js`
+
 ### General
 - Use descriptive names
 - Keep functions small and focused
